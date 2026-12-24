@@ -20,6 +20,7 @@
    if(e?.type==='keydown')e.preventDefault();
    if(home.hidden||entered||!window.__showroomReady)return;
    entered=true;home.classList.add('entering');
+   window.dispatchEvent(new Event('museum:entered'));
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    setTimeout(()=>{home.hidden=true;window.__museumInteractionOpen=false;hint.classList.remove('hidden');setTimeout(()=>hint.classList.add('hidden'),9000)},reduced?0:600);
  }

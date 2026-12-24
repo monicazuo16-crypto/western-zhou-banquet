@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./css/interaction-paper.css?v=1">
   <script>document.documentElement.style.setProperty("--welcome-scale",Math.min(innerWidth/1920,innerHeight/1080));</script>
   <link rel="stylesheet" href="./css/welcome.css?v=3">
+  <link rel="stylesheet" href="./css/bgm.css?v=1">
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -98,7 +99,8 @@
   <!-- The ?v= stamp is what forces the browser to drop a cached app.js. Without
        it a visitor keeps an old renderer while the model itself is fresh, which
        showed up as missing textures and grey text plates. Bump it on every build. -->
-  <script src="./js/welcome.js?v=1"></script>
+  <script src="./js/bgm.js?v=1"></script>
+  <script src="./js/welcome.js?v=2"></script>
   <script type="module" src="./js/app.js?v=24.10"></script>
   <script type="module" src="./js/interactions.js?v=24.4"></script>
   <script type="module" src="./js/text-decal-cleanup.js?v=1"></script>

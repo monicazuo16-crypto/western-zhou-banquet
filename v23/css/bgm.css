@@ -1,0 +1,16 @@
+/* Quiet, persistent music control in the gallery, above interaction dialogs. */
+#museum-bgm-toggle{position:fixed;left:18px;top:18px;z-index:96;display:inline-flex;align-items:center;gap:8px;
+  min-height:42px;padding:8px 12px;color:#ead9af;background:rgba(38,25,17,.88);
+  border:1px solid #b9985288;border-radius:4px;box-shadow:0 2px 8px #0003;
+  font:15px "Museum Huiwen","Songti SC","SimSun",serif;cursor:pointer;line-height:1.05;text-align:left;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#museum-bgm-toggle[hidden]{display:none}
+#museum-bgm-toggle:hover{background:#523928;border-color:#d3b77b}
+#museum-bgm-toggle:focus-visible{outline:2px solid #e8c98a;outline-offset:3px}
+#museum-bgm-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#museum-bgm-toggle small{display:block;font:10px/1.1 Georgia,serif;margin-top:3px;color:#d4be92;white-space:nowrap}
+#museum-bgm-toggle .bgm-waves{display:none}
+#museum-bgm-toggle[aria-pressed=true] .bgm-waves{display:block}
+#museum-bgm-toggle[aria-pressed=true] .bgm-muted{display:none}
+#museum-bgm-toggle:disabled{opacity:.7;cursor:default}
+@media(max-width:600px){#museum-bgm-toggle{left:10px;top:10px;padding:7px 10px;min-height:44px;font-size:13px}}
