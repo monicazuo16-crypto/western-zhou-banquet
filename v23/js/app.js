@@ -20,7 +20,7 @@
 
 import * as THREE from 'three';
 import { installGuestbookBoard } from './guestbook-board.js?v=5';
-import { installEpilogueBoard } from './epilogue-board.js?v=1';
+import { installEpilogueBoard } from './epilogue-board.js?v=2';
 import { installBanquetWallVideos } from './banquet-wall-videos.js?v=1';
 import { GLTFLoader } from '../vendor/three/GLTFLoader.js?v=21';
 import { EXRLoader } from '../vendor/three/EXRLoader.js?v=21';
@@ -159,7 +159,7 @@ camera.rotation.order = 'YXZ';
 // window.__showroomBuild, so it is obvious whether a browser is running a stale
 // cached renderer (the cause of "textures disappeared" reports on the user's
 // machine while a fresh load looked fine).
-const BUILD = 'v23.24.9-epilogue';
+const BUILD = 'v23.24.10-epilogue-wall';
 
 // v17: the formal model extends the entrance hall to z~63 (two tall glass
 // cases at z=50..52, screens and long cases at z=45..47). The old spawn sat at
