@@ -1,7 +1,7 @@
 // Cinema exchange board: real public notes on a natural cork and wood display.
 import { fetchNotes, readCache, normalize, isNote } from './guestbook-data.js?v=2';
 const WIDTH=1340, HEIGHT=1480;
-const BOARD={x:7.50,y:6.30,z:-44.50,width:6.70,height:7.40};
+const BOARD={x:-7.78,y:6.30,z:-44.50,width:6.70,height:7.40};
 function hash(text){let n=2166136261;for(const c of String(text))n=Math.imul(n^c.codePointAt(0),16777619);return n>>>0}
 function rand(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function paperPath(c,w,h,r){
@@ -130,7 +130,7 @@ export function installGuestbookBoard(scene,THREE,camera) {
   const group=new THREE.Group();
   group.name='museum-guestbook-board';
   group.position.set(BOARD.x,BOARD.y,BOARD.z);
-  group.rotation.y=-Math.PI/2;
+  group.rotation.y=Math.PI/2;
   const rear = new THREE.Mesh(new THREE.BoxGeometry(BOARD.width,BOARD.height,.12),new THREE.MeshBasicMaterial({color:0x69462f,toneMapped:false}));
   group.add(rear);
   const canvas=document.createElement('canvas');canvas.width=WIDTH;canvas.height=HEIGHT;

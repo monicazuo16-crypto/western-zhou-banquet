@@ -13,7 +13,7 @@ const specs = [
  {id:'wine',en:'Wine ritual',label:'酒礼动画',url:'酒动画 透明底.html',pos:[-4.8,4.15,-9.5],range:7},
  {id:'quiz',en:'Banquet quiz',label:'答题小游戏',url:'答题小游戏.html',pos:[4.7,4.1,-23.5],range:7},
  {id:'reward',en:'Draw a royal gift',label:'器物赏赐抽卡',url:'器物赏赐抽卡.html',pos:[0,4.8,-30.7],range:7},
- {id:'guestbook',en:'Leave a note',label:'留言交流',url:'文化交流留言墙.html',pos:[7.40,2.38,-44.5],range:9},
+ {id:'guestbook',en:'Leave a note',label:'留言交流',url:'文化交流留言墙.html',pos:[-7.68,2.38,-44.5],range:9},
  {id:'memory',en:'Feast memories',label:'宴会记忆',url:'宴会记忆 透明底.html',pos:[0,5.1,-42.4],range:7}
 ];
 const pins=document.createElement('div');pins.id='museum-hotspots';document.body.append(pins);
