@@ -1,3 +1,5 @@
+https://monicazuo16-crypto.github.io/western-zhou-banquet/v23/
+
 # Western Zhou Banquet digital exhibition
 
 Two static exhibition builds: `v22/` and `v23/`.
