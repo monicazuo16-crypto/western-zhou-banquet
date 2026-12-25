@@ -135,8 +135,26 @@ let confirmed=false,opened=false,leaving=false,autoOpenTimer=null;
 function fit(){const portrait=innerWidth<620&&innerHeight>innerWidth;document.documentElement.style.setProperty('--s',Math.min(innerWidth/(portrait&&!opened?420:840),innerHeight/740))}
 fit();addEventListener('resize',fit);
 input.addEventListener('input',()=>{error.textContent='';input.removeAttribute('aria-invalid')});
-form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim();if(!name){error.textContent='请先填写姓名 / Please enter your name';input.setAttribute('aria-invalid','true');input.focus();return}if(confirmed)return;confirmed=true;recipient.textContent=name;recipient.style.fontSize=Math.max(15,Math.min(27,285/Math.max(1,[...name].reduce((n,c)=>n+(/[^\x00-\x7f]/.test(c)?1:.56),0))))+'px';stage.classList.add('confirmed');document.body.classList.add('has-invitation');bookScene.setAttribute('aria-hidden','false');try{sessionStorage.setItem('zhouBanquetGuest',name)}catch{};setTimeout(()=>clasp.focus({preventScroll:true}),reduced.matches?0:600);autoOpenTimer=setTimeout(openInvitation,5000)});
+function confirmName(name,revisit=false){
+ if(confirmed||!name)return;
+ confirmed=true;recipient.textContent=name;recipient.style.fontSize=Math.max(15,Math.min(27,285/Math.max(1,[...name].reduce((n,c)=>n+(/[^\x00-\x7f]/.test(c)?1:.56),0))))+'px';
+ stage.classList.add('confirmed');document.body.classList.add('has-invitation');bookScene.setAttribute('aria-hidden','false');
+ try{sessionStorage.setItem('zhouBanquetGuest',name)}catch{}
+ if(parent!==window)parent.postMessage({type:'zhou:invitation-confirmed',name},location.origin);
+ if(revisit){openInvitation();return;}
+ setTimeout(()=>clasp.focus({preventScroll:true}),reduced.matches?0:600);autoOpenTimer=setTimeout(openInvitation,5000);
+}
+form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim();if(!name){error.textContent='请先填写姓名 / Please enter your name';input.setAttribute('aria-invalid','true');input.focus();return}confirmName(name)});
 function openInvitation(){if(opened||leaving||!confirmed)return;clearTimeout(autoOpenTimer);opened=true;clasp.setAttribute('aria-expanded','true');stage.classList.add('opened');fit();setTimeout(()=>document.getElementById('soloBack').focus({preventScroll:true}),reduced.matches?0:1050)}
+const revisit=new URLSearchParams(location.search).get('revisit')==='1';
+if(revisit){
+ try{const guest=sessionStorage.getItem('zhouBanquetGuest')?.trim();if(guest)confirmName(guest,true)}catch{}
+ window.addEventListener('message',e=>{
+  if(e.origin===location.origin&&e.source===parent&&e.data?.type==='zhou:invitation-reopen'&&typeof e.data.name==='string'){
+   const name=e.data.name.trim();if(name)confirmName(name,true);
+  }
+ });
+}
 clasp.addEventListener('click',openInvitation);
 function back(){if(leaving)return;leaving=true;clearTimeout(autoOpenTimer);stage.classList.add('departing');const timeout=reduced.matches?0:confirmed&&opened?850:340;setTimeout(()=>{if(parent!==window)parent.postMessage({type:'zhou:invitation-accepted'},location.origin);else location.reload()},timeout)}
 document.getElementById('initialBack').addEventListener('click',back);document.getElementById('soloBack').addEventListener('click',back);addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();back()}});

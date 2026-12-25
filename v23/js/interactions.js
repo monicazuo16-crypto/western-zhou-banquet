@@ -27,7 +27,14 @@ let active=null,lastPin=null, frame=null;
 // ends at x 1.87; the open passage is to its right. Trigger slightly past
 // its inner face, not when merely approaching or looking at the doorway.
 const invitationGate=Object.freeze({z:36.12,minX:1.9,maxX:6.6});
-let invitationShown=false;
+let invitationShown=false,invitationClosed=false,invitationGuest='',reopenInvitation=false;
+const reviewBtn=document.createElement('button');
+reviewBtn.id='museum-invitation-review';reviewBtn.type='button';reviewBtn.hidden=true;
+reviewBtn.setAttribute('aria-label','查看我的邀请函 / View my invitation');
+reviewBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7M3 19l6-6m12 6-6-6"/></svg><span>查看邀请函<small lang="en">My invitation</small></span>';
+document.body.append(reviewBtn);
+function syncReview(){reviewBtn.hidden=!invitationClosed||!!active;}
+reviewBtn.addEventListener('click',()=>{if(!active&&invitationClosed){const spec=specs.find(s=>s.id==='invitation');open(spec,reviewBtn,true);}});
 function crossesInvitationGate(from,to){
  if(from.z<=invitationGate.z || to.z>invitationGate.z)return false;
  const t=(from.z-invitationGate.z)/(from.z-to.z);
@@ -35,22 +42,31 @@ function crossesInvitationGate(from,to){
  return x>=invitationGate.minX&&x<=invitationGate.maxX;
 }
 function close(){
- if(!active)return; active=null;dialog.hidden=true;dialog.classList.remove('exhibit','invitation','sandtable');iframe.removeAttribute('src');window.__museumInteractionOpen=false;panel.style.left='';panel.style.top='';if(lastPin&&!lastPin.hidden)lastPin.focus({preventScroll:true});lastPin=null;
+ if(!active)return; if(active.id==='invitation')invitationClosed=true;active=null;reopenInvitation=false;syncReview();dialog.hidden=true;dialog.classList.remove('exhibit','invitation','sandtable');iframe.removeAttribute('src');window.__museumInteractionOpen=false;panel.style.left='';panel.style.top='';if(lastPin&&!lastPin.hidden)lastPin.focus({preventScroll:true});lastPin=null;
 }
-function open(spec,button){
+function open(spec,button,revisit=false){
  if(active) close();
- if(spec.id==='invitation')invitationShown=true;
- active=spec;lastPin=button||null;window.__museumInteractionOpen=true;window.dispatchEvent(new Event('museum:interaction-open'));
+ if(spec.id==='invitation'){invitationShown=true;reopenInvitation=revisit&&!!invitationGuest;}
+ active=spec;lastPin=button||null;syncReview();window.__museumInteractionOpen=true;window.dispatchEvent(new Event('museum:interaction-open'));
  title.textContent=spec.label+' · '+spec.en;dialog.classList.toggle('exhibit',spec.kind==='exhibit');dialog.classList.toggle('invitation',spec.id==='invitation');dialog.classList.toggle('sandtable',spec.id==='sandtable');dialog.hidden=false;
- iframe.title=spec.label+' | '+spec.en;iframe.src='./interactions/'+spec.url.split('/').map(encodeURIComponent).join('/')+(spec.id==='sandtable'||spec.kind==='exhibit'?'?v=20261225':'');
+ iframe.title=spec.label+' | '+spec.en;iframe.src='./interactions/'+spec.url.split('/').map(encodeURIComponent).join('/')+(spec.id==='invitation'?'?v=20261225'+(reopenInvitation?'&revisit=1':''):(spec.id==='sandtable'||spec.kind==='exhibit'?'?v=20261225':''));
  panel.style.left='';panel.style.top='';
  closeBtn.focus({preventScroll:true});
 }
-window.addEventListener('message',e=>{if(active?.id==='invitation'&&e.source===iframe.contentWindow&&e.origin===location.origin&&e.data?.type==='zhou:invitation-accepted')close();});
+window.addEventListener('message',e=>{
+ if(active?.id!=='invitation'||e.source!==iframe.contentWindow||e.origin!==location.origin)return;
+ if(e.data?.type==='zhou:invitation-confirmed'&&typeof e.data.name==='string'){
+  const name=e.data.name.trim();if(name&&name.length<=96)invitationGuest=name;
+ }
+ if(e.data?.type==='zhou:invitation-accepted')close();
+});
 closeBtn.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
 function escape(e){if(e.key==='Escape'&&active){e.preventDefault();close();}}
 document.addEventListener('keydown',escape);
-iframe.addEventListener('load',()=>{try{iframe.contentDocument?.addEventListener('keydown',escape);}catch{}});
+iframe.addEventListener('load',()=>{try{
+ iframe.contentDocument?.addEventListener('keydown',escape);
+ if(active?.id==='invitation'&&reopenInvitation&&invitationGuest)iframe.contentWindow?.postMessage({type:'zhou:invitation-reopen',name:invitationGuest},location.origin);
+ }catch{}});
 for(const spec of specs){
  if(spec.automatic)continue;
  const b=document.createElement('button');b.type='button';b.className='museum-pin';b.hidden=true;b.dataset.interaction=spec.id;b.setAttribute('aria-label',spec.label+' | '+spec.en);b.innerHTML='<span class="dot" aria-hidden="true"></span><span class="label"></span>';b.querySelector('.label').textContent=spec.label;const en=document.createElement('small');en.lang='en';en.textContent=spec.en;b.querySelector('.label').append(en);b.addEventListener('click',()=>open(spec,b));pins.append(b);spec.button=b;

@@ -72,3 +72,15 @@
 /* Object study: wider centred viewing folio with full bilingual object label. */
 #museum-dialog.exhibit .museum-panel{position:relative;left:auto!important;top:auto!important;width:min(94vw,1300px);height:min(86dvh,790px);}
 @media(max-width:620px){#museum-dialog.exhibit .museum-panel{width:96vw;height:88dvh;}}
+
+/* Keep the personalised invitation accessible anywhere after its first display. */
+#museum-invitation-review{position:fixed;right:18px;top:18px;z-index:16;display:inline-flex;align-items:center;gap:8px;
+  min-height:42px;padding:8px 12px;color:#ead9af;background:rgba(38,25,17,.88);
+  border:1px solid #b9985288;border-radius:4px;box-shadow:0 2px 8px #0003;
+  font:15px "Museum Huiwen","Songti SC","SimSun",serif;cursor:pointer;line-height:1.05;text-align:left;touch-action:manipulation}
+#museum-invitation-review[hidden]{display:none}
+#museum-invitation-review:hover{background:#523928;border-color:#d3b77b}
+#museum-invitation-review:focus-visible{outline:2px solid #e8c98a;outline-offset:3px}
+#museum-invitation-review svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#museum-invitation-review small{display:block;font:10px/1.1 Georgia,serif;margin-top:3px;color:#d4be92;white-space:nowrap}
+@media(max-width:600px){#museum-invitation-review{right:10px;top:10px;padding:7px 10px;min-height:44px;font-size:13px}}
