@@ -42,7 +42,7 @@ function open(spec,button){
  if(spec.id==='invitation')invitationShown=true;
  active=spec;lastPin=button||null;window.__museumInteractionOpen=true;window.dispatchEvent(new Event('museum:interaction-open'));
  title.textContent=spec.label+' · '+spec.en;dialog.classList.toggle('exhibit',spec.kind==='exhibit');dialog.classList.toggle('invitation',spec.id==='invitation');dialog.classList.toggle('sandtable',spec.id==='sandtable');dialog.hidden=false;
- iframe.title=spec.label+' | '+spec.en;iframe.src='./interactions/'+spec.url.split('/').map(encodeURIComponent).join('/');
+ iframe.title=spec.label+' | '+spec.en;iframe.src='./interactions/'+spec.url.split('/').map(encodeURIComponent).join('/')+(spec.id==='sandtable'||spec.kind==='exhibit'?'?v=20261225':'');
  panel.style.left='';panel.style.top='';
  closeBtn.focus({preventScroll:true});
 }
